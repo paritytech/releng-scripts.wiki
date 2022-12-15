@@ -51,7 +51,7 @@ The automation is runs from GitLab CI jobs.
 
     This job runs on both pull requests and `master`.
 
-- After `publish-crates-locally` has worked, if we're on `master`, next comes the [`publish-crates` job](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/publish.yml#L227). `publish-crates` targets the official crates.io server instead of a local instance.
+- After `publish-crates-locally` has worked, if we're on `master`, next comes the [`publish-crates` job](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/publish.yml#L227). `publish-crates` publishes crates the official crates.io server instead of a local instance.
 
      This job comes with an automatic version ([`publish-crates`](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/publish.yml#L227)) and a manual version ([`publish-crates-manual`](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/publish.yml#L235)). See the ["How to run"](#run) and ["How to restart"](#restart) sections for how to use them.
 
@@ -72,7 +72,7 @@ The automation is runs from GitLab CI jobs.
 
 # How to run it <a name="run"></a>
 
-The automation is run automatically for new commits on `master`. If you wish to run it manually, find an instance of the `publish-crates-manual` ([example](https://gitlab.parity.io/parity/mirrors/substrate/-/jobs/2161677)) and trigger it.
+The automation runs automatically for new commits on `master`. If you wish to run it manually, find an instance of the `publish-crates-manual` ([example](https://gitlab.parity.io/parity/mirrors/substrate/-/jobs/2161677)) and trigger it.
 
 ![image](https://user-images.githubusercontent.com/77391175/207864529-677dbc3a-ee47-4929-958f-6c92c4dcc884.png)
 
@@ -88,15 +88,10 @@ If you do not see the button, please request to be granted "Maintainer" access t
 
 # How to exclude crates from being published <a name="how-to-publish-exclude"></a>
 
-Either
+Through the source code: set `publish = false` in the crate's `Cargo.toml`.
 
-- Set `publish = false` in the crates' `Cargo.toml`s, or
-- Provide a `$SPUB_EXCLUDE` variable to the automation's CI job. The contents of that variable should be a newline-delimited string where each crate to be excluded is in a different line.
-
-    Note that dependents of those excluded crates also won't be published.
+Ad-hoc: Provide a `$SPUB_EXCLUDE` variable to the automation's CI job. The contents of that variable should be a newline-delimited string where each crate to be excluded is in a different line. Note that dependents of those crates also won't be published.
 
 # How to publish only a few crates <a name="how-to-publish-selectively"></a>
 
-- Provide a `$SPUB_PUBLISH_ONLY` variable to the automation's CI job. The contents of that variable should be a newline-delimited string where each crate to be published is in a different line.
-
-     Note that dependencies of those crates will also be published.
+Provide a `$SPUB_PUBLISH_ONLY` variable to the automation's CI job. The contents of that variable should be a newline-delimited string where each crate to be published is in a different line. Note that dependencies of those crates will also be published.
