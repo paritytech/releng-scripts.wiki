@@ -2,12 +2,13 @@
 
 - [How it works](#how-it-works)
   - [Short version](#how-it-works-short)
-  - [Long version](#how-it-works-long)
+  - [In-depth version](#how-it-works-in-depth)
 - [How it is set up](#how-it-is-setup)
-- [Who maintains the automation](#who-maintains)
+- [Who maintains it](#who-maintains)
 - [How to report problems](#reporting-problems)
 - [What to do if publishing fails](#troubleshoot-failure)
-- [How to run or restart the automation](#run)
+- [How to run it](#run)
+- [How to restart it](#restart)
 - [How to publish only a few crates](#how-to-publish-selectively)
 - [How to exclude crates from being published](#how-to-publish-exclude)
 
@@ -19,7 +20,7 @@ The automation detects which crates have changed by comparing their local conten
 
 Once the automation is run for a given commit, **it should not be run for commits before that one**, because in that case it would republish crates with outdated source code.
 
-## Long version <a name="how-it-works-long"></a>
+## In-depth version <a name="how-it-works-in-depth"></a>
 
 - Define an order of crates from least to most dependents. For each crate in the order:
   - Determine the highest version based on the current version from Cargo.toml *[1]* in addition to the versions endpoint of crates.io (`https://crates.io/api/v1/crates/$CRATE/versions`)
@@ -52,9 +53,9 @@ The automation is runs from GitLab CI jobs.
 
 - After `publish-crates-locally` has worked, if we're on `master`, next comes the [`publish-crates` job](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/publish.yml#L227). `publish-crates` targets the official crates.io server instead of a local instance.
 
-     This job comes with an automatic version ([`publish-crates`](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/publish.yml#L227)) and a manual version ([`publish-crates-manual`](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/publish.yml#L235)). To restart the automation you should either retry the former or run the latter.
+     This job comes with an automatic version ([`publish-crates`](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/publish.yml#L227)) and a manual version ([`publish-crates-manual`](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/publish.yml#L235)). See the ["How to run"](#run) and ["How to restart"](#restart) sections for how to use them.
 
-# Who maintains the automation <a name="who-maintains"></a>
+# Who maintains it <a name="who-maintains"></a>
 
 - [release-engineering](https://github.com/orgs/paritytech/teams/release-engineering) maintains the automation's implementation.
 - [CI/CD](https://github.com/orgs/paritytech/teams/ci) maintains the infrastructure in which the automation runs on.
@@ -69,9 +70,7 @@ The automation is runs from GitLab CI jobs.
 - If the failure is intermittent, for example a sporadic network failure or temporary server error, simply restart the automation's CI job **OR** wait for a new commit to land on `master` since the automation will automatically run in that case.
 - In any other circumstances, follow the instructions in the ["How to report problems" section](#reporting-problems).
 
-# How to run or restart the automation <a name="run"></a>
-
-## Run
+# How to run it <a name="run"></a>
 
 The automation is run automatically for new commits on `master`. If you wish to run it manually, find an instance of the `publish-crates-manual` ([example](https://gitlab.parity.io/parity/mirrors/substrate/-/jobs/2161677)) and trigger it.
 
@@ -79,7 +78,7 @@ The automation is run automatically for new commits on `master`. If you wish to 
 
 If you do not see the button, please request to be granted "Maintainer" access to that project by the CI/CD team.
 
-## Restart
+# How to restart it <a name="restart"></a>
 
 Find an instance of the `publish-crate` or `publish-crates-manual` job on GitLab ([example](https://gitlab.parity.io/parity/mirrors/substrate/-/jobs/2161676)) and click the Retry button.
 
