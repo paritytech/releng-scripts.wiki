@@ -9,8 +9,8 @@
 - [What to do if publishing fails](#troubleshoot-failure)
 - [How to run it](#run)
 - [How to restart it](#restart)
-- [How to publish only a few crates](#how-to-publish-selectively)
 - [How to exclude crates from being published](#how-to-publish-exclude)
+- [How to publish only a few crates](#how-to-publish-selectively)
 
 # How it works <a name="how-it-works"></a>
 
@@ -85,3 +85,18 @@ Find an instance of the `publish-crate` or `publish-crates-manual` job on GitLab
 ![image](https://user-images.githubusercontent.com/77391175/207863400-01900868-bef0-4d28-bc96-6898320f22c4.png)
 
 If you do not see the button, please request to be granted "Maintainer" access to that project by the CI/CD team.
+
+# How to exclude crates from being published <a name="how-to-publish-exclude"></a>
+
+Either
+
+- Set `publish = false` in the crates' `Cargo.toml`s, or
+- Provide a `$SPUB_EXCLUDE` variable to the automation's CI job. The contents of that variable should be a newline-delimited string where each crate to be excluded is in a different line.
+
+    Note that dependents of those excluded crates also won't be published.
+
+# How to publish only a few crates <a name="how-to-publish-selectively"></a>
+
+- Provide a `$SPUB_PUBLISH_ONLY` variable to the automation's CI job. The contents of that variable should be a newline-delimited string where each crate to be published is in a different line.
+
+     Note that dependencies of those crates will also be published.
