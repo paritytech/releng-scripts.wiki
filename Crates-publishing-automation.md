@@ -5,10 +5,9 @@
   - [Long version](#how-it-works-long)
 - [How it is set up](#how-it-is-setup)
 - [Who maintains the automation](#who-maintains)
-- [Troubleshooting](#troubleshoot)
-  - [How to report problems](#troubleshoot-reporting)
-  - [What to do if publishing fails halfway through](#troubleshoot-failure)
-  - [How to restart it](#troubleshoot-restart)
+- [How to report problems](#reporting-problems)
+- [What to do if publishing fails](#troubleshoot-failure)
+- [How to run or restart the automation](#run)
 - [How to publish only a few crates](#how-to-publish-selectively)
 - [How to exclude crates from being published](#how-to-publish-exclude)
 
@@ -45,7 +44,7 @@ Once the automation is run for a given commit, **it should not be run for commit
 
 # How it is set up <a name="how-it-is-set-up"></a>
 
-The automation is set up to run from GitLab CI jobs.
+The automation is runs from GitLab CI jobs.
 
 - First there's a [`publish-crates-locally` job](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/test.yml#L398) which sets up a local crates.io instance and runs the publishing automation against that instance. It is meant to be a trial step to validate that the crates are in a publishable state and the automation works as intended.
 
@@ -57,15 +56,33 @@ The automation is set up to run from GitLab CI jobs.
 
 # Who maintains the automation <a name="who-maintains"></a>
 
-The [release-engineering team](https://github.com/orgs/paritytech/teams/release-engineering) maintains the implementation. The [CI/CD team](https://github.com/orgs/paritytech/teams/ci) maintains the infrastructure in which the automation runs on.
+- [release-engineering](https://github.com/orgs/paritytech/teams/release-engineering) maintains the automation's implementation.
+- [CI/CD](https://github.com/orgs/paritytech/teams/ci) maintains the infrastructure in which the automation runs on.
 
-# Troubleshoot <a name="troubleshoot"></a>
+# How to report problems <a name="reporting-problems"></a>
 
-## How to report problems <a name="troubleshoot-reporting"></a>
+- If it's a CI-related problem, create an issue in https://github.com/paritytech/ci_cd/issues/new/choose
+- Otherwise, create an issue in https://github.com/paritytech/releng-scripts/issues/new/choose
 
-Create an issue in https://github.com/paritytech/releng-scripts/issues/new/choose.
+# What to do if publishing fails <a name="troubleshoot-failure"></a>
 
-## What to do if publishing fails halfway through <a name="troubleshoot-failure"></a>
+- If the failure is intermittent, for example a sporadic network failure or temporary server error, simply restart the automation's CI job **OR** wait for a new commit to land on `master` since the automation will automatically run in that case.
+- In any other circumstances, follow the instructions in the ["How to report problems" section](#reporting-problems).
 
-- If the failure is intermittent, for example a sporadic network failure or temporary server error, simply restart the automation's CI job **OR** wait for a new commit to land on `master`, since the job will automatically run in that case.
-- For any other circumstances, follow the instructions in the ["How to report problems" section](#troubleshoot-reporting).
+# How to run or restart the automation <a name="run"></a>
+
+## Run
+
+The automation is run automatically for new commits on `master`. If you wish to run it manually, find an instance of the `publish-crates-manual` ([example](https://gitlab.parity.io/parity/mirrors/substrate/-/jobs/2161677)) and trigger it.
+
+![image](https://user-images.githubusercontent.com/77391175/207864529-677dbc3a-ee47-4929-958f-6c92c4dcc884.png)
+
+If you do not see the button, please request to be granted "Maintainer" access to that project by the CI/CD team.
+
+## Restart
+
+Find an instance of the `publish-crate` or `publish-crates-manual` job on GitLab ([example](https://gitlab.parity.io/parity/mirrors/substrate/-/jobs/2161676)) and click the Retry button.
+
+![image](https://user-images.githubusercontent.com/77391175/207863400-01900868-bef0-4d28-bc96-6898320f22c4.png)
+
+If you do not see the button, please request to be granted "Maintainer" access to that project by the CI/CD team.
