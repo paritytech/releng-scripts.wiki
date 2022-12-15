@@ -5,8 +5,8 @@
   - [Long version](#how-it-works-long)
 - [Who maintains the automation](#who-maintains)
 - [Troubleshooting](#troubleshoot)
-  - [How to report problems](#troubleshoot-problems)
-  - [What to do if it fails halfway through](#troubleshoot-failure)
+  - [How to report problems](#troubleshoot-reporting)
+  - [What to do if publishing fails halfway through](#troubleshoot-failure)
   - [How to restart it](#troubleshoot-restart)
 - [How it is set up](#how-it-is-setup)
   - [Substrate](#how-it-is-setup-substrate)
@@ -43,6 +43,17 @@ The automation detects which crates have changed by comparing their local conten
 # Who maintains the automation <a name="who-maintains"></a>
 
 The [release-engineering team](https://github.com/orgs/paritytech/teams/release-engineering) maintains the implementation. The [CI/CD team](https://github.com/orgs/paritytech/teams/ci) maintains the infrastructure in which the automation runs on.
+
+# Troubleshoot <a name="troubleshoot"></a>
+
+## How to report problems <a name="troubleshoot-reporting"></a>
+
+Create an issue in https://github.com/paritytech/releng-scripts/issues/new/choose.
+
+## What to do if publishing fails halfway through <a name="troubleshoot-failure"></a>
+
+- If the failure is intermittent, for example a sporadic network failure or temporary server error, the solution is to simply restart the automation's CI job **OR** wait for a new commit to land on `master`, since the job will automatically run in that case.
+- If the failure originates from a bug in the automation which can't be solved by restarting, follow the instructions in the ["How to report problems" section](#troubleshoot-reporting).
 
 # How it is set up <a name="how-it-is-set-up"></a>
 
