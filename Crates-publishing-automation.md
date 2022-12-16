@@ -76,9 +76,9 @@ The automation runs automatically for new commits on `master`. If you wish to ru
 
 1 - [Go to the pipeline for the latest `master` commit of Substrate](https://gitlab.parity.io/parity/mirrors/substrate/-/pipelines?page=1&scope=all&ref=master).
 
-   :exclamation: It's important that you do that only for the latest commit, otherwise you risk republishing crates with outdated source code.
+   :exclamation: It's important that you do that only for the latest commit, otherwise there's a risk of republishing crates with outdated source code.
 
-2 - Find the `publish-crates-manual` job within that pipeline and trigger it.
+2 - Go to the `publish-crates-manual` job within that pipeline and trigger it.
 
 ![image](https://user-images.githubusercontent.com/77391175/207864529-677dbc3a-ee47-4929-958f-6c92c4dcc884.png)
 
@@ -86,7 +86,11 @@ If you do not see the trigger button, please request to be granted "Maintainer" 
 
 # How to restart it <a name="restart"></a>
 
-Find an instance of the `publish-crate` or `publish-crates-manual` job on GitLab ([example](https://gitlab.parity.io/parity/mirrors/substrate/-/jobs/2161676)) and click the Retry button.
+1 - [Go to the pipeline for the latest `master` commit of Substrate](https://gitlab.parity.io/parity/mirrors/substrate/-/pipelines?page=1&scope=all&ref=master).
+
+   :exclamation: It's important that you do that only for the latest commit, otherwise there's a risk of republishing crates with outdated source code.
+
+2 - Go to the `publish-crates` or `publish-crates-manual` job within that pipeline and click the Retry button.
 
 ![image](https://user-images.githubusercontent.com/77391175/207863400-01900868-bef0-4d28-bc96-6898320f22c4.png)
 
