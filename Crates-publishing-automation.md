@@ -45,7 +45,7 @@ Once the automation is run for a given commit, **it should not be run for commit
 
 # How it is set up <a name="how-it-is-set-up"></a>
 
-The automation is runs from GitLab CI jobs.
+The automation runs from GitLab CI jobs.
 
 - First there's a [`publish-crates-locally` job](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/test.yml#L398) which sets up a local crates.io instance and runs the publishing automation against that instance. It is meant to be a trial step to validate that the crates are in a publishable state and the automation works as intended.
 
