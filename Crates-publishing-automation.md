@@ -3,7 +3,7 @@
 - [How it works](#how-it-works)
   - [Short version](#how-it-works-short)
   - [In-depth version](#how-it-works-in-depth)
-- [How it is set up](#how-it-is-setup)
+- [How it is set up](#how-it-is-set-up)
 - [Who maintains it](#who-maintains)
 - [How to report problems](#reporting-problems)
 - [What to do if publishing fails](#troubleshoot-failure)
