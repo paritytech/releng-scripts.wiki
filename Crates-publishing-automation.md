@@ -67,12 +67,12 @@ The automation runs from GitLab CI jobs.
 
 # What to do if publishing fails <a name="troubleshoot-failure"></a>
 
-- If the failure is intermittent, for example a sporadic network failure or temporary server error, simply restart the automation's CI job **OR** wait for a new commit to land on `master` since the automation will automatically run in that case.
+- If the failure is intermittent, for example a sporadic network failure or temporary server error, simply restart the automation's CI job **OR** wait for a new scheduled run of the publishing pipeline, which currently happens weekly on Monday for `master`.
 - In any other circumstances, follow the instructions in the ["How to report problems" section](#reporting-problems).
 
 # How to run it <a name="run"></a>
 
-The automation runs automatically for new commits on `master`. If you wish to run it manually:
+The automation runs weekly on Monday for `master`. If you wish to run it manually:
 
 1 - [Go to the pipeline for the latest `master` commit of Substrate](https://gitlab.parity.io/parity/mirrors/substrate/-/pipelines?page=1&scope=all&ref=master).
 
