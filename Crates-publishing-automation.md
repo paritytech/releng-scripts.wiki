@@ -53,7 +53,7 @@ The automation runs from GitLab CI jobs.
 
 - After `publish-crates-locally` has worked, if we're on `master`, next comes the [`publish-crates` job](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/publish.yml#L227). `publish-crates` publishes crates the official crates.io server instead of a local instance.
 
-     This job comes with an automatic version ([`publish-crates`](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/publish.yml#L227)) and a manual version ([`publish-crates-manual`](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/publish.yml#L235)). See the ["How to run"](#run) and ["How to restart"](#restart) sections for how to use them.
+     `publish-crates` is scheduled to run automatically every week, but it can also be triggered manually at any time. See the ["How to run"](#run) and ["How to restart"](#restart) sections for how to use it.
 
 # Who maintains it <a name="who-maintains"></a>
 
@@ -74,27 +74,17 @@ The automation runs from GitLab CI jobs.
 
 The automation runs weekly on Monday for `master`. If you wish to run it manually:
 
-1 - [Go to the pipeline for the latest `master` commit of Substrate](https://gitlab.parity.io/parity/mirrors/substrate/-/pipelines?page=1&scope=all&ref=master).
+1 - Go to the project's Pipeline Schedules page (e.g. [`https://gitlab.parity.io/parity/mirrors/substrate/-/pipeline_schedules`](https://gitlab.parity.io/parity/mirrors/substrate/-/pipeline_schedules) for Substrate)
 
-   :exclamation: It's important that you do that only for the latest commit, otherwise there's a risk of republishing crates with outdated source code.
+2 - Trigger the "Scheduled pipeline for crate publishing automation" schedule by clicking the play button
 
-2 - Go to the `publish-crates-manual` job within that pipeline and trigger it.
+![image](https://user-images.githubusercontent.com/77391175/211588496-59eb1368-347b-44df-84fc-bb5c1480ad7d.png)
 
-![image](https://user-images.githubusercontent.com/77391175/207864529-677dbc3a-ee47-4929-958f-6c92c4dcc884.png)
-
-If you do not see the trigger button, please request to be granted "Maintainer" access to that project by the CI/CD team.
+If you do not see the play button, please request to be granted "Maintainer" access to that project by the CI/CD team.
 
 # How to restart it <a name="restart"></a>
 
-1 - [Go to the pipeline for the latest `master` commit of Substrate](https://gitlab.parity.io/parity/mirrors/substrate/-/pipelines?page=1&scope=all&ref=master).
-
-   :exclamation: It's important that you do that only for the latest commit, otherwise there's a risk of republishing crates with outdated source code.
-
-2 - Go to the `publish-crates` or `publish-crates-manual` job within that pipeline and click the Retry button.
-
-![image](https://user-images.githubusercontent.com/77391175/207863400-01900868-bef0-4d28-bc96-6898320f22c4.png)
-
-If you do not see that button, please request to be granted "Maintainer" access to that project by the CI/CD team.
+Same as [How to run it](#run), i.e. you trigger a new run.
 
 # How to exclude crates from being published <a name="how-to-publish-exclude"></a>
 
