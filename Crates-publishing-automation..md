@@ -1,4 +1,4 @@
-The page you're looking for is https://github.com/paritytech/releng-scripts/wiki/Crates-publishing-automation.
+The page you're looking for is https://github.com/paritytech/releng-scripts/wiki/Crates-publishing-automation
 
 ---
 
