@@ -84,7 +84,18 @@ If you do not see the play button, please request to be granted "Maintainer" acc
 
 # How to restart it <a name="restart"></a>
 
-Same as [How to run it](#run), i.e. you trigger a new run.
+1 - Go to the project's Pipeline Schedules page (e.g. [`https://gitlab.parity.io/parity/mirrors/substrate/-/pipeline_schedules`](https://gitlab.parity.io/parity/mirrors/substrate/-/pipeline_schedules) for Substrate)
+
+2 - Go to the latest pipeline for the "Scheduled pipeline for crate publishing automation" schedule
+
+![image](https://user-images.githubusercontent.com/77391175/211591671-ad85b582-fc56-44b6-a7e7-10ed3d0d3e8d.png)
+
+3 - Find the `publish-crates` job within that pipeline and restart it by clicking the retry button
+
+![image](https://user-images.githubusercontent.com/77391175/207863400-01900868-bef0-4d28-bc96-6898320f22c4.png)
+
+If you do not see that button, please request to be granted "Maintainer" access to that project
+ by the CI/CD team.
 
 # How to exclude crates from being published <a name="how-to-publish-exclude"></a>
 
