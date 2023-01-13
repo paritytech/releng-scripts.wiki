@@ -41,7 +41,7 @@ Once the automation is run for a given commit, **it should not be run for commit
 
 *[4]* - If the crate isn't published yet, there's no need to change its version except for removing some extraneous pre-release suffix such as `-dev`
 
-*[5]* - Bumping for a breaking change is the simplest and crude way available at the moment. It might be possible to refine the version bump heuristic in future versions.
+*[5]* - Bumping for a breaking change is the simplest and crude way available at the moment. It's possible to refine the version bump heuristic in future versions, but currently there's no commitment for when such a thing would be implemented.
 
 # How it is set up <a name="how-it-is-set-up"></a>
 
@@ -51,9 +51,9 @@ The automation runs from GitLab CI jobs.
 
     This job runs on both pull requests and `master`.
 
-- After `publish-crates-locally` has worked, if we're on `master`, next comes the [`publish-crates` job](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/publish.yml#L227). `publish-crates` publishes crates the official crates.io server instead of a local instance.
+- After `publish-crates-locally` has worked, if we're on `master`, next comes the [`publish-crates` job](https://github.com/paritytech/substrate/blob/47ebf8742144e1b18414ecf97f43c16de624a180/scripts/ci/gitlab/pipeline/publish.yml#L227), which publishes crates to the official crates.io server. It is scheduled to run automatically every week, but it can also be triggered manually at any time.
 
-     `publish-crates` is scheduled to run automatically every week, but it can also be triggered manually at any time. See the ["How to run"](#run) and ["How to restart"](#restart) sections for how to use it.
+    See the ["How to run"](#run) and ["How to restart"](#restart) sections for how to use it.
 
 # Who maintains it <a name="who-maintains"></a>
 
@@ -67,7 +67,7 @@ The automation runs from GitLab CI jobs.
 
 # What to do if publishing fails <a name="troubleshoot-failure"></a>
 
-- If the failure is intermittent, for example a sporadic network failure or temporary server error, either restart the automation's CI job (see ["How to restart"](#restart)) **OR** wait for a new scheduled run of the publishing pipeline (which currently happens weekly on Monday).
+- If the failure is intermittent, for example a sporadic network failure or temporary server error, either restart the automation's CI job (see ["How to restart"](#restart)) **OR** wait for the next scheduled run of the publishing pipeline (happens weekly on Monday).
 - In any other circumstances, follow the instructions in the ["How to report problems" section](#reporting-problems).
 
 # How to run it <a name="run"></a>
@@ -105,8 +105,8 @@ If you do not see that button, please request to be granted "Maintainer" access 
 
 Through the source code: set `publish = false` in the crate's `Cargo.toml`.
 
-Ad-hoc: Provide a `$SPUB_EXCLUDE` variable to the automation's CI job. The contents of that variable should be a newline-delimited string where each line defines a crate to be excluded. Note that dependents of those crates also won't be published.
+Ad-hoc: Provide a `$SPUB_EXCLUDE` variable to the automation's CI job. The content of that variable should be a newline-delimited string where each line defines a crate to be excluded. Note that dependents of those crates also won't be published.
 
 # How to publish only a few crates <a name="how-to-publish-selectively"></a>
 
-Provide a `$SPUB_PUBLISH_ONLY` variable to the automation's CI job. The contents of that variable should be a newline-delimited string where each line defines a crate to be published. Note that dependencies of those crates will also be selected.
+Provide a `$SPUB_PUBLISH_ONLY` variable to the automation's CI job. The content of that variable should be a newline-delimited string where each line defines a crate to be published. Note that dependencies of those crates will also be selected.
