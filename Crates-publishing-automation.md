@@ -84,6 +84,10 @@ If you do not see the play button, please request to be granted "Maintainer" acc
 
 # How to restart it <a name="restart"></a>
 
+:warning: Restart is only suitable for situations where the publishing job **has failed** and you wish to **continue from where it left off**; otherwise, you should [trigger a new run](#run).
+
+---
+
 1 - Go to the project's Pipeline Schedules page (e.g. [`https://gitlab.parity.io/parity/mirrors/substrate/-/pipeline_schedules`](https://gitlab.parity.io/parity/mirrors/substrate/-/pipeline_schedules) for Substrate)
 
 2 - Go to the latest pipeline for the "Scheduled pipeline for crate publishing automation" schedule
